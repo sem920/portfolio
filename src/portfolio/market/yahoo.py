@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yfinance as yf
 
-from degiro.models import Quotes, SecurityProfile
+from portfolio.models import Quotes, SecurityProfile
 
 _PENCE = {"GBp", "GBX"}
 _WORKERS = 6

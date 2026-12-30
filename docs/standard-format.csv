@@ -1,0 +1,9 @@
+date,type,isin,name,quantity,amount,currency,description
+2026-01-05,deposit,,,,1000.00,EUR,
+2026-01-06,buy,IE00B5BMR087,iShares Core S&P 500,1,-600.00,EUR,
+2026-01-06,transaction_costs,IE00B5BMR087,iShares Core S&P 500,,-1.00,EUR,Commission
+2026-03-16,buy,US5949181045,Microsoft,0.25,-250.00,EUR,
+2026-05-08,dividend,US5949181045,Microsoft,,0.70,EUR,
+2026-05-08,dividend_tax,US5949181045,Microsoft,,-0.11,EUR,
+2026-06-30,interest,,,,0.45,EUR,
+2026-09-14,sell,US5949181045,Microsoft,0.25,270.00,EUR,

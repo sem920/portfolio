@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from degiro.models import Quotes, SecurityProfile
-from degiro.reference import CONTINENT_BY_COUNTRY, EXCHANGES, FUND_SECTORS, MARKET_CAP_BUCKETS
+from portfolio.market.reference import CONTINENT_BY_COUNTRY, EXCHANGES, FUND_SECTORS, MARKET_CAP_BUCKETS
+from portfolio.models import Quotes, SecurityProfile
 
 _OPTION = re.compile(r"\s[CP]\d+(\.\d+)?\s\d{2}[A-Z]{3}\d{2}$")
 _COMMODITY = re.compile(r"\bETC\b|PHYSICAL|GOLD BULLION", re.IGNORECASE)

@@ -4,11 +4,16 @@
 *.xls*
 *.pdf
 *.html
-!degiro/web/index.html
+!docs/standard-format.csv
+!src/portfolio/dashboard/web/index.html
 yahoo_cache.json
 tickers.json
 
 __pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
 .venv/
 .conda/
 .vscode/

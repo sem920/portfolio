@@ -1,25 +1,29 @@
-# Portfolio dashboard for DEGIRO and Saxo
+# Portfolio dashboard
 
-Turns your brokers' transaction exports into an interactive dashboard: worth, returns,
-dividends, a dividend calendar, costs and risk. Prices, exchange rates and company data
-come from Yahoo Finance. It runs on your own computer; there is no account or server.
+Turns your brokers' transaction exports into one interactive dashboard: worth, returns,
+dividends, a dividend calendar, costs and risk. Prices, exchange rates and company data come from
+Yahoo Finance. It runs on your own computer; there is no account or online server.
+
+DEGIRO and Saxo are supported. Any other broker can be added, [with or without code](docs/brokers.md).
 
 ## Start
 
 You need Python 3.12 or newer and a recent browser.
 
-1. Install: `pip install -r requirements.txt`
-2. Save your exports in the `data` folder; one broker is enough:
-   - **DEGIRO:** Inbox > Account statement (Rekeningoverzicht), full period, as `Account.csv`.
-   - **Saxo:** the transactions overview, exported to Excel, keeping its name
-     `Transactions_....xlsx`. Several exports may overlap; every booking counts once.
-3. Run `python main.py`
+1. Install: `pip install -e .`
+2. Run `python main.py` once. It creates a folder per broker and says which export it needs.
+3. Save your exports and run it again:
 
-The dashboard opens in your browser. **Refresh** rereads the exports and fetches the latest
-prices while `main.py` is running. To use another folder: `python main.py path/to/folder`.
-See `python main.py --help` for all options.
+   | Folder | Export |
+   | --- | --- |
+   | `data/degiro` | Account statement (Rekeningoverzicht), full period, as `Account.csv` |
+   | `data/saxo` | Transactions overview, exported to Excel, keeping its name |
+   | `data/other` | Any other broker, in the [standard layout](docs/brokers.md#without-code-the-standard-layout) |
 
-**Limits:** both exports must be in Dutch, and the account in euros.
+The dashboard opens in your browser. **Refresh** rereads the exports and fetches the latest prices
+while `main.py` is running. See `python main.py --help` for all options.
+
+**Limits:** the DEGIRO and Saxo exports must be in Dutch, and results are in euros.
 
 **Wrong prices?** If Yahoo picks the wrong listing for an ISIN, name the right one in
 `data/tickers.json`, for example `{"IE00B5BMR087": "CSPX.AS"}`.
@@ -29,24 +33,20 @@ See `python main.py --help` for all options.
 - Your exports, the price cache and the finished `dashboard.html` stay in `data`. Git ignores
   everything in there, so none of it ends up in a commit.
 - `data/dashboard.html` contains your whole portfolio. Share the code, not that file.
-- Yahoo Finance receives the ISINs and tickers you look up. Elbstream, which provides the
-  logos, receives the ISINs. Neither gets amounts or names.
+- Yahoo Finance receives the ISINs and tickers you look up. Elbstream, which provides the logos,
+  receives the ISINs. Neither gets amounts or names.
 
-## Code
+## Development
 
-| File | Responsibility |
-| --- | --- |
-| `degiro/degiro_reader.py`, `saxo_reader.py` | Read each broker's export |
-| `degiro/statement.py` | The common form both are turned into |
-| `degiro/trades.py` | Trades, splits, ISIN changes, costs, received dividends |
-| `degiro/market.py`, `fx.py` | Yahoo Finance and currency conversion |
-| `degiro/portfolio.py` | Cost basis and daily valuation per position |
-| `degiro/dividends.py` | Announced and estimated dividends, dividend growth |
-| `degiro/security.py`, `risk.py`, `reference.py` | Classification, beta and volatility, lookup tables |
-| `degiro/dashboard.py`, `app.py` | Build the page and serve it |
-| `degiro/web/` | HTML, CSS and one JavaScript file per page |
+```
+├── data/            your exports and the finished page, ignored by Git
+├── docs/            architecture, and how to add a broker
+├── src/portfolio/   the package
+├── tests/           tests with invented transactions
+└── main.py          starts the dashboard
+```
 
-To add a broker, write a `StatementReader` and list it in `READERS` in `degiro/app.py`.
-Tests: `python -m unittest discover tests`.
+`pip install -e .[dev]`, then `pytest` and `ruff check .`. GitHub runs both on every push. The code
+is explained in [docs/architecture.md](docs/architecture.md).
 
 `math.woff2` is a subset of Latin Modern Math (GUST Font License).

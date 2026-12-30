@@ -1,2 +1,0 @@
-yfinance>=1.5
-openpyxl>=3.1

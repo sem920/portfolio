@@ -7,9 +7,9 @@ from datetime import date, timedelta
 from itertools import pairwise
 from statistics import median
 
-from degiro.fx import FxRates
-from degiro.models import Dividend, SecurityProfile
-from degiro.portfolio import Position
+from portfolio.accounting.position import Position
+from portfolio.market.fx import FxRates
+from portfolio.models import Dividend, SecurityProfile
 
 _YEAR = timedelta(days=365)
 _DAY = timedelta(days=1)

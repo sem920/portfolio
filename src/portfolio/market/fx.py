@@ -5,7 +5,7 @@ from __future__ import annotations
 from bisect import bisect_right
 from datetime import date
 
-from degiro.models import Quotes
+from portfolio.models import Quotes
 
 
 class FxRates:

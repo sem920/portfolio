@@ -7,9 +7,9 @@ from datetime import date, timedelta
 from itertools import pairwise
 from statistics import median
 
-from degiro.fx import FxRates
-from degiro.models import Quotes, Trade
-from degiro.timeline import Timeline
+from portfolio.accounting.timeline import Timeline
+from portfolio.market.fx import FxRates
+from portfolio.models import Quotes, Trade
 
 _EPSILON = 1e-9
 
@@ -70,7 +70,7 @@ class PriceHistory:
         return result
 
     def _effective_splits(self, quotes: Quotes) -> dict[date, float]:
-        """Yahoo's splits, moved to the day DEGIRO actually booked them."""
+        """Yahoo's splits, moved to the day the broker actually booked them."""
         splits = dict(quotes.splits)
         for trade in self._trades:
             if trade.kind != "adjust" or abs(trade.ratio - 1) < 0.001:

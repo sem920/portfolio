@@ -2,26 +2,23 @@
 
 from __future__ import annotations
 
-import json
-from base64 import b64encode
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 from itertools import combinations
-from pathlib import Path
 from typing import Any
 
-from degiro.dividends import DividendOutlook
-from degiro.fx import FxRates
-from degiro.market import YahooMarket
-from degiro.models import Dividend, MutationType as T, Quotes, SecurityProfile
-from degiro.portfolio import Position
-from degiro.reference import BENCHMARKS, MARKET_BENCHMARK, RISK_FREE_RATE, TOTAL_RETURN_INDICES
-from degiro.risk import PriceStatistics, weekly_returns
-from degiro.security import Security
-from degiro.statement import Statement
-from degiro.timeline import Timeline
-from degiro.trades import TradeBook
+from portfolio.accounting.dividends import DividendOutlook
+from portfolio.accounting.position import Position
+from portfolio.accounting.statement import Statement
+from portfolio.accounting.timeline import Timeline
+from portfolio.accounting.trades import TradeBook
+from portfolio.market.fx import FxRates
+from portfolio.market.reference import BENCHMARKS, MARKET_BENCHMARK, RISK_FREE_RATE, TOTAL_RETURN_INDICES
+from portfolio.market.risk import PriceStatistics, weekly_returns
+from portfolio.market.security import Security
+from portfolio.market.yahoo import YahooMarket
+from portfolio.models import Dividend, MutationType as T, Quotes, SecurityProfile
 
 _DIVIDEND_GROWTH_YEARS = (0, 1, 2, 3, 5)
 _HISTORY = timedelta(days=6 * 365 + 60)  # enough for five years of dividend growth
@@ -382,32 +379,3 @@ class BrokerSelections:
             "brokers": self._brokers,
             "selections": {key: data.to_payload() for key, data in self._data.items()},
         }
-
-
-class DashboardPage:
-    """Renders the data sets into one self-contained HTML file."""
-
-    _WEB = Path(__file__).resolve().parent / "web"
-    # Order matters: later scripts use the classes of earlier ones.
-    _SCRIPTS = (
-        "core", "math", "explain", "page", "model", "charts", "table", "portfolio", "performance",
-        "dividend", "calendar", "actions", "risk", "analysis", "app",
-    )
-
-    def render(self, payload: Payload) -> str:
-        data = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-        script = "\n".join(self._read(f"js/{name}.js") for name in self._SCRIPTS)
-        parts = {
-            "/*STYLES*/": self._read("styles.css"),
-            "/*MATHFONT*/": b64encode((self._WEB / "math.woff2").read_bytes()).decode(),
-            "/*WORLD*/": self._read("world_map.json"),
-            "/*SCRIPT*/": script,
-            "/*DATA*/": data.replace("</", "<\\/"),
-        }
-        html = self._read("index.html")
-        for placeholder, content in parts.items():
-            html = html.replace(placeholder, content)
-        return html
-
-    def _read(self, name: str) -> str:
-        return (self._WEB / name).read_text(encoding="utf-8")

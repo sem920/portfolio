@@ -6,9 +6,9 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
 
-from degiro.fx import FxRates
-from degiro.models import CashEvent, Dividend, Mutation, MutationType as T, Trade
-from degiro.statement import Statement
+from portfolio.accounting.statement import Statement
+from portfolio.market.fx import FxRates
+from portfolio.models import CashEvent, Dividend, Mutation, MutationType as T, Trade
 
 COST_CATEGORIES = {
     T.TRANSACTION_COSTS: "Transaction fees",
@@ -39,7 +39,7 @@ class _Leg:
 
 
 class CorporateActions:
-    """Pairs the sell and buy legs DEGIRO books for splits and ISIN changes.
+    """Pairs the sell and buy legs a broker books for splits and ISIN changes.
 
     A pair becomes one "adjust" trade and an alias old ISIN -> new ISIN, so a
     position keeps its cost basis. Legs without a partner (spin-offs, option

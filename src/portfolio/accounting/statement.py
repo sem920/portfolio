@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import date
-from pathlib import Path
 
-from degiro.models import Mutation, MutationType as T
+from portfolio.models import Mutation, MutationType as T
 
 # Moves within the broker's own systems; they never change the balance.
 _INTERNAL = {T.CASH_SWEEP, T.TRANSFER, T.RESERVATION}
@@ -67,22 +65,3 @@ class Statement:
             for key, balance in reported.items()
             if abs(computed[key] - balance) > 0.05
         }
-
-
-class StatementReader(ABC):
-    """Finds and reads the export files of one broker."""
-
-    broker: str
-    pattern: str
-    instructions: str
-
-    def find(self, folder: Path) -> list[Path]:
-        # "~$..." are the lock files Excel creates while a workbook is open.
-        return [path for path in folder.glob(self.pattern) if not path.name.startswith("~$")]
-
-    def warning(self, folder: Path) -> str:
-        """Explains why nothing was found, if the folder suggests a mistake."""
-        return ""
-
-    @abstractmethod
-    def read(self, paths: list[Path]) -> Statement: ...

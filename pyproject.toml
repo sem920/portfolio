@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-dashboard"
+version = "1.0.0"
+description = "Portfolio dashboard from your brokers' exports and Yahoo Finance"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["yfinance>=1.5", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.15"]
+
+[project.scripts]
+portfolio = "portfolio.app:main"
+
+[tool.setuptools.package-data]
+portfolio = ["dashboard/web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"main.py" = ["E402"]  # the path has to be set before the import

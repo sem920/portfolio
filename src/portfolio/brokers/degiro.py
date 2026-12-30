@@ -8,8 +8,9 @@ from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
-from degiro.models import Mutation, MutationType as T
-from degiro.statement import Statement, StatementReader
+from portfolio.accounting.statement import Statement
+from portfolio.brokers.base import StatementReader
+from portfolio.models import Mutation, MutationType as T
 
 # First match wins, so specific phrases come before the generic ones.
 _KEYWORDS = [
@@ -79,19 +80,11 @@ def classify(description: str) -> T:
 
 class DegiroReader(StatementReader):
     broker = "DEGIRO"
-    pattern = "[Aa]ccount*.csv"
+    pattern = "Account*.csv"
     instructions = (
         "Account.csv: in DEGIRO, open Inbox > Account statement (Rekeningoverzicht), "
         "choose the full period and export it as CSV"
     )
-
-    def warning(self, folder: Path) -> str:
-        if not any(folder.glob("[Tt]ransactions.csv")):
-            return ""
-        return (
-            "DEGIRO is missing: Transactions.csv has no dividends, deposits or cash. Export the "
-            "account statement (Rekeningoverzicht) instead, save it as Account.csv and press Refresh."
-        )
 
     def read(self, paths: list[Path]) -> Statement:
         # DEGIRO lists the newest line first. Every export covers the full

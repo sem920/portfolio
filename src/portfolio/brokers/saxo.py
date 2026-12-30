@@ -10,8 +10,9 @@ from typing import Any
 
 import openpyxl
 
-from degiro.models import Mutation, MutationType as T
-from degiro.statement import Statement, StatementReader
+from portfolio.accounting.statement import Statement
+from portfolio.brokers.base import StatementReader
+from portfolio.models import Mutation, MutationType as T
 
 Row = dict[str, Any]
 
