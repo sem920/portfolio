@@ -1,0 +1,15 @@
+# Personal files belong in data/, which ignores all its content. These lines
+# also catch exports and pages that were saved somewhere else.
+*.csv
+*.xls*
+*.pdf
+*.html
+!degiro/web/index.html
+yahoo_cache.json
+tickers.json
+
+__pycache__/
+.venv/
+.conda/
+.vscode/
+.claude/
