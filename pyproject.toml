@@ -8,6 +8,8 @@ version = "1.0.0"
 description = "Portfolio dashboard from your brokers' exports and Yahoo Finance"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["yfinance>=1.5", "openpyxl>=3.1"]
 
 [project.optional-dependencies]

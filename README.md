@@ -10,9 +10,10 @@ DEGIRO and Saxo are supported. Any other broker can be added, [with or without c
 
 You need Python 3.12 or newer and a recent browser.
 
-1. Install: `pip install -e .`
-2. Run `python main.py` once. It creates a folder per broker and says which export it needs.
-3. Save your exports and run it again:
+1. Download: `git clone https://github.com/sem920/portfolio.git` and `cd portfolio`
+2. Install: `pip install -e .`
+3. Run `python main.py` once. It creates a folder per broker and says which export it needs.
+4. Save your exports and run it again:
 
    | Folder | Export |
    | --- | --- |
@@ -49,4 +50,7 @@ while `main.py` is running. See `python main.py --help` for all options.
 `pip install -e .[dev]`, then `pytest` and `ruff check .`. GitHub runs both on every push. The code
 is explained in [docs/architecture.md](docs/architecture.md).
 
-`math.woff2` is a subset of Latin Modern Math (GUST Font License).
+## Licence
+
+[MIT](LICENSE). The font `math.woff2` is a subset of Latin Modern Math and keeps its own licence, the
+GUST Font License.
